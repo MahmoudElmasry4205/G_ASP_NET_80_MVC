@@ -4,7 +4,7 @@ namespace G_ASP_NET_80_MVC
 {
     public class Program
     {
-        public static async Task Main(string[] args)
+        public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -12,17 +12,7 @@ namespace G_ASP_NET_80_MVC
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
-            
-            //app.Use(
-            //    async(context, next)=>{
-            //    Console.WriteLine("Request incoming");
-            //    await next.Invoke(context);
-            //    Console.WriteLine("Response outgoing");
-            //}
-            //    );
 
-            //app.UseMiddleware(typeof(RequestTimingMiddleware));
-            app.UseMiddleware<RequestTimingMiddleware>();
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
@@ -34,28 +24,14 @@ namespace G_ASP_NET_80_MVC
             app.UseHttpsRedirection();
             app.UseRouting();
 
-            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();
-
-            //app.MapControllerRoute(
-            //    name: "default",
-            //    pattern: "shop/{id?}",
-            //    defaults: new { controller = "Product", action = "Index" }
-
-            //    );
-
-
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
-            //app.MapControllerRoute(
-            //    name: "default",
-            //    pattern: "{controller=Home}/{action=Index}/test{id?}")
-            //    .WithStaticAssets();
             app.Run();
         }
     }
